@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <time.h>
-#define PROBABILIDAD 10
+#define PROBABILIDAD 25
 
 ssize_t read(int fd, void *buf, size_t count){
     // Puntero a la función read original
