@@ -1,31 +1,31 @@
-# ChaosOS — common Makefile
-# Builds only the modules whose source file already exists in src/,
-# so it works while the modules are still being written.
+# ChaosOS — Makefile comú
+CC = gcc
+CFLAGS = -Wall -Wextra -g
+LDLIBS = -pthread
 
-CC      = gcc
-CFLAGS  = -Wall -Wextra -g
-# Add -fopenmp to LDLIBS (and CFLAGS) if a module uses OpenMP
-LDLIBS  = -pthread
-
-PROGS   = chaos_launcher mouse_troll win_troll alert_troll update_troll
-
-BINS := $(foreach p,$(PROGS),$(if $(wildcard src/$(p).c),$(p)))
-LIBS := $(if $(wildcard src/printf_troll.c),lib_printf.so) \
-        $(if $(wildcard src/key_troll.c),lib_key.so)
+BINS := $(if $(wildcard src/chaos_launcher.c),chaos_launcher) $(if $(wildcard src/mouse_troll.c),mouse_troll) $(if $(wildcard window.c),win_troll) $(if $(wildcard update_troll.c),update_troll) $(if $(wildcard src/printTroll.c),print_troll) $(if $(wildcard src/ReproducirSonido.c),alert_troll)
+LIBS := $(if $(wildcard src/key_troll.c),lib_key.so)
 
 .PHONY: all clean
 all: $(LIBS) $(BINS)
 
-# LD_PRELOAD shared libraries
-lib_printf.so: src/printf_troll.c
-	$(CC) $(CFLAGS) -fPIC -shared -o $@ $< -ldl
-
 lib_key.so: src/key_troll.c
 	$(CC) $(CFLAGS) -fPIC -shared -o $@ $< -ldl
 
-# Worker processes and orchestrator
+win_troll: window.c
+	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
+
+update_troll: update_troll.c
+	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
+
+print_troll: src/printTroll.c
+	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
+
+alert_troll: src/ReproducirSonido.c
+	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
+
 %: src/%.c
 	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
 
 clean:
-	rm -f *.so $(PROGS)
+	rm -f *.so chaos_launcher mouse_troll win_troll update_troll print_troll alert_troll
