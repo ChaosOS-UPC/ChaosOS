@@ -44,7 +44,14 @@ int main(){
         }
 
         sleep (2);
-        execlp("xdotool", "xdotool", "type", " hola ", NULL);
+        const char *banner =
+            "███████╗██╗ ██████╗ ██████╗ \n"
+            "██╔════╝██║██╔═══██╗██╔══██╗\n"
+            "███████╗██║██║   ██║██████╔╝\n"
+            "╚════██║██║██║   ██║██╔═══╝ \n"
+            "███████║██║╚██████╔╝██║     \n"
+            "╚══════╝╚═╝ ╚═════╝ ╚═╝     \n";
+        execlp("xdotool", "xdotool", "type", "--", banner, NULL);
         _exit(1);
 
     } 
